@@ -73,8 +73,13 @@ func BroadcastMessage(sender ClientInfo, MessageContent []byte, ln int) {
 	}
 }
 
-func ClientPrompt(sender ClientInfo) {
+func ClientPrompt(sender ClientInfo, target bool) {
 	currentTime := time.Now().Format("2006-01-02 15:04:05")
+	if !target{
+		Prompt := "[" + currentTime + "][" + sender.Name + "]:"
+		sender.Conn.Write([]byte(Prompt))
+		return
+	} 
 	for i := 0; i < len(Clients); i++ {
 		Prompt := "[" + currentTime + "][" + Clients[i].Name + "]:"
 

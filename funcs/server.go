@@ -40,6 +40,7 @@ func NewServer(listenrAddr string) *Server {
 func (s *Server) Start() {
 	ln, err := net.Listen("tcp", s.ListenerAddr)
 	if err != nil {
+		panic(err)
 	}
 	defer ln.Close()
 	s.ln = ln

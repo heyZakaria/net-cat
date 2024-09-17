@@ -22,7 +22,7 @@ func main() {
 			return
 		} else {
 			if port < 1024 || port > 65535 {
-				fmt.Println("please enter a valid- port < 1024 || port > 65535")
+				fmt.Println("please enter a valid port: 1024 <= port <= 65535")
 
 				return
 			}
@@ -34,5 +34,3 @@ func main() {
 	server := NetChat.NewServer("127.0.0.1:" + p)
 	server.Start()
 }
-
-// remove file when the server is closed

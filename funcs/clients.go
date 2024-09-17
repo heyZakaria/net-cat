@@ -25,6 +25,7 @@ func (s *Server) NewClient(conn net.Conn) {
 		Conn: conn,
 	}
 
+	//label
 start:
 
 	// we check if name is valide && len of name
@@ -68,9 +69,10 @@ start:
 	conn.Write(history)
 
 	buf := make([]byte, 2048)
+	target := true
 	for {
 
-		ClientPrompt(*client)
+		ClientPrompt(*client, target)
 
 		length, err := conn.Read(buf)
 		if err != nil {
@@ -83,8 +85,15 @@ start:
 
 			return
 		}
+		message := string(buf[:length])
+		message = CheckMessage(message)
+		if message == "" {
+			target = false
+			continue
+		}
+		target = true
 		client := FindClient(conn)
-		SendMessageChat(*client, buf[:length])
+		SendMessageChat(*client, []byte(message))
 
 	}
 }
