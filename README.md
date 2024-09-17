@@ -1,7 +1,7 @@
-#Program is:
+** The Program is: **
 TCP server with client-server architecture a program that simulate NetCat
 
-#How to Run the program
+** How to Run the program **
 
 clone the repo to your Desktop
 cd to the folder
