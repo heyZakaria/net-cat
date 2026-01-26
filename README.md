@@ -38,5 +38,5 @@ Username Rules Allowed:
 
 
 Done By:
-- Zakaria Abdelali
-- khirAbdelouahab
+- [Zakaria Abdelali](https://github.com/heyZakaria)
+- [Abdelouahab Khiri](https://github.com/khirAbdelouahab)
